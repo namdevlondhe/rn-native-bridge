@@ -1,0 +1,49 @@
+// The library module. AGP, Kotlin and the React Native plugin come from the host app's root build script,
+// as with every React Native library, so their versions always match the app's.
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+def ext(name, fallback) {
+    rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback
+}
+
+android {
+    namespace "dev.namdev.nativebridge"
+    compileSdk ext("compileSdkVersion", 37)
+
+    defaultConfig {
+        minSdkVersion ext("minSdkVersion", 24)
+        consumerProguardFiles "proguard-rules.pro"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.all {
+            testLogging { events "failed"; exceptionFormat "full" }
+        }
+    }
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+react {
+    jsRootDir = file("../src/")
+    libraryName = "RNHardwareBridgeSpec"
+    codegenJavaPackageName = "dev.namdev.nativebridge"
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2"
+}

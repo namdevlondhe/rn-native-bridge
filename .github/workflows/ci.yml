@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Types
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Library and example tests (Jest)
+        run: npm test
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+
+      - name: Static analysis (detekt)
+        run: ./scripts/detekt.sh
+
+      - name: Scanner, ESC/POS and spooler tests (JVM)
+        working-directory: example/android
+        run: ./gradlew :react-native-hardware-bridge:testDebugUnitTest
+
+      - name: Codegen and build the example app (New Architecture)
+        working-directory: example/android
+        run: ./gradlew :app:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: android/build/reports/tests/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-debug
+          path: example/android/app/build/outputs/apk/debug/*.apk

@@ -1,0 +1,35 @@
+# Builds on detekt's default rules; only project-specific overrides live here.
+naming:
+  # BridgeErrors.kt holds the error codes and the exception that carries them.
+  MatchingDeclarationName:
+    active: false
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreEnums: true
+    excludes: ['**/test/**']
+  ReturnCount:
+    # Guard clauses read better than nesting.
+    excludeGuardClauses: true
+    max: 4
+  ThrowsCount:
+    # Hardware calls fail in several distinct ways, each with its own error code for JavaScript.
+    max: 4
+
+complexity:
+  TooManyFunctions:
+    # A Turbo Module implements every method of its spec, and EscPos is a table of printer commands.
+    ignoreOverridden: true
+    ignorePrivate: true
+    thresholdInObjects: 15
+  LongParameterList:
+    ignoreDefaultParameters: true
+
+exceptions:
+  # A missing status answer or a broken read is "no answer", not an error to report.
+  SwallowedException:
+    ignoredExceptionTypes: ['SocketTimeoutException', 'IOException', 'InterruptedException']
+  TooGenericExceptionCaught:
+    active: true

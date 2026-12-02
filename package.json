@@ -1,0 +1,72 @@
+{
+  "name": "react-native-hardware-bridge",
+  "version": "0.1.0",
+  "description": "React Native Turbo Module for point-of-sale hardware: barcode scanners and ESC/POS receipt printers",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "files": [
+    "src",
+    "!src/__tests__",
+    "android",
+    "!android/build",
+    "!android/src/test",
+    "react-native.config.js"
+  ],
+  "workspaces": [
+    "example"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src example/src example/App.tsx",
+    "test": "jest",
+    "example": "npm --workspace hardware-bridge-example run"
+  },
+  "keywords": [
+    "react-native",
+    "turbo-module",
+    "new-architecture",
+    "barcode-scanner",
+    "escpos",
+    "receipt-printer",
+    "point-of-sale",
+    "android"
+  ],
+  "repository": "https://github.com/namdevlondhe/rn-native-bridge",
+  "author": "Namdev Londhe",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native/babel-preset": "0.88.1",
+    "@react-native/eslint-config": "0.88.1",
+    "@react-native/jest-preset": "0.88.1",
+    "@react-native/typescript-config": "0.88.1",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^19.2.0",
+    "@types/react-test-renderer": "^19.1.0",
+    "eslint": "^8.19.0",
+    "jest": "^29.6.3",
+    "prettier": "2.8.8",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-test-renderer": "19.3.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  },
+  "codegenConfig": {
+    "name": "RNHardwareBridgeSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "dev.namdev.nativebridge"
+    }
+  }
+}
